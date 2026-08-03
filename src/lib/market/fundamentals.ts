@@ -223,9 +223,9 @@ function keyStatistics(
   return {
     marketCap: quote.marketCap,
     enterpriseValue: Math.round(enterpriseValue),
-    trailingPE: asset.peRatio,
-    forwardPE: asset.peRatio ? Number((asset.peRatio / (1 + Math.max(-0.2, earningsGrowth / 100) * 0.7)).toFixed(1)) : null,
-    pegRatio: asset.peRatio && earningsGrowth > 1 ? Number((asset.peRatio / earningsGrowth).toFixed(2)) : null,
+    trailingPE: quote.peRatio,
+    forwardPE: quote.peRatio ? Number((quote.peRatio / (1 + Math.max(-0.2, earningsGrowth / 100) * 0.7)).toFixed(1)) : null,
+    pegRatio: quote.peRatio && earningsGrowth > 1 ? Number((quote.peRatio / earningsGrowth).toFixed(2)) : null,
     priceToSales: latest.revenue ? Number((quote.marketCap / latest.revenue).toFixed(2)) : null,
     priceToBook: latestBs.totalEquity > 0 ? Number((quote.marketCap / latestBs.totalEquity).toFixed(2)) : null,
     evToEbitda: latest.ebitda > 0 ? Number((enterpriseValue / latest.ebitda).toFixed(2)) : null,
@@ -487,7 +487,7 @@ function riskAnalysis(symbol: string): RiskAnalysis {
 
   const volatilityRisk = scale(vol, 8, 90);
   const liquidityRisk = scale(1 / Math.max(1e-9, (quote.avgVolume * quote.price) / 1e9), 0, 4);
-  const valuationRisk = asset.peRatio ? scale(asset.peRatio, 6, 90) : 45;
+  const valuationRisk = quote.peRatio ? scale(quote.peRatio, 6, 90) : 45;
   const leverageRisk = scale(rngFor(MARKET_SEED, 'lev', symbol).range(0.1, 2.4), 0, 2.6);
   const concentrationRisk = scale(rngFor(MARKET_SEED, 'conc', symbol).range(10, 80), 0, 100);
 
@@ -501,7 +501,7 @@ function riskAnalysis(symbol: string): RiskAnalysis {
 
   const notes: string[] = [];
   if (volatilityRisk > 65) notes.push(`Realised volatility of ${vol.toFixed(1)}% is materially above the broad-market average, implying wider position-sizing bands.`);
-  if (valuationRisk > 70) notes.push(`Trailing valuation of ${asset.peRatio?.toFixed(1)}× earnings leaves limited room for execution disappointment.`);
+  if (valuationRisk > 70) notes.push(`Trailing valuation of ${quote.peRatio?.toFixed(1)}× earnings leaves limited room for execution disappointment.`);
   if (dd < -35) notes.push(`A ${Math.abs(dd).toFixed(1)}% peak-to-trough drawdown over the last twelve months indicates elevated tail risk.`);
   if (asset.beta > 1.5) notes.push(`Beta of ${asset.beta.toFixed(2)} means the position amplifies broad-market moves.`);
   if (liquidityRisk > 55) notes.push('Average daily traded value is modest; large orders may incur meaningful market impact.');

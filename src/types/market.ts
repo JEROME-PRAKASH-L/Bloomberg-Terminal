@@ -110,6 +110,14 @@ export interface Quote {
   status: MarketStatus;
   /** Epoch ms of the quote. */
   updatedAt: number;
+  /**
+   * Whether these figures came from a market data provider or from the
+   * deterministic simulator. Surfaced in the UI so a reader is never left
+   * guessing which one they are looking at.
+   */
+  source: 'live' | 'simulated';
+  /** Provider that supplied the figures, when `source` is 'live'. */
+  provider?: string | null;
 }
 
 export type Timeframe = '1D' | '5D' | '1W' | '1M' | '3M' | '6M' | 'YTD' | '1Y' | '5Y' | 'MAX';

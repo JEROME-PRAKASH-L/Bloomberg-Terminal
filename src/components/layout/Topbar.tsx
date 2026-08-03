@@ -18,6 +18,7 @@ import {
   Keyboard,
 } from 'lucide-react';
 import { useUiStore } from '@/lib/store/ui';
+import { FeedStatusBadge } from '@/components/market/DataSourceBadge';
 import { useAuthStore, ROLE_LABELS } from '@/lib/store/auth';
 import { useWorkspaceStore } from '@/lib/store/workspace';
 import { Button } from '@/components/ui/Button';
@@ -92,6 +93,7 @@ export function Topbar() {
       <MarketClocks className="hidden xl:flex" />
 
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
+        <FeedStatusBadge className="mr-1 hidden sm:inline-flex" />
         <Tooltip content="News panel (F)">
           <Button
             variant={newsPanelOpen ? 'outline' : 'ghost'}

@@ -167,12 +167,19 @@ export function getQuote(symbol: string): Quote {
     volume: today.v,
     avgVolume: averageVolume(symbol, 30),
     marketCap: asset.marketCap > 0 ? Math.round((asset.marketCap / asset.basePrice) * today.c) : 0,
-    peRatio: asset.peRatio,
+    // P/E is a market-derived ratio, not a stored fact: EPS is the reported
+    // accounting figure and stays fixed between earnings, so the multiple has to
+    // be recomputed against the live price. Pinning it to `asset.peRatio` (which
+    // is anchored to `basePrice`) would let price ÷ EPS contradict the P/E shown
+    // beside it once the session drifted away from the base.
+    peRatio: asset.eps && asset.eps > 0 ? Number((today.c / asset.eps).toFixed(1)) : null,
     eps: asset.eps,
     dividendYield: asset.dividendYield,
     beta: asset.beta,
     status: 'closed',
     updatedAt: day * MS_DAY,
+    source: 'simulated',
+    provider: null,
   };
 
   quoteCache.set(key, quote);

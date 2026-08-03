@@ -52,6 +52,7 @@ import { PriceChart, type IndicatorConfig } from '@/components/charts/PriceChart
 import { AnimatedPrice } from '@/components/market/AnimatedNumber';
 import { PriceChange, ChangePill } from '@/components/market/PriceChange';
 import { MarketStatusBadge } from '@/components/layout/MarketClocks';
+import { DataSourceBadge } from '@/components/market/DataSourceBadge';
 import { QuoteTable } from '@/components/market/QuoteTable';
 import { RatioBar } from '@/components/charts/Sparkline';
 import { NewsRow } from '@/components/layout/NewsPanel';
@@ -194,6 +195,7 @@ function AssetDetail({ symbol }: { symbol: string }) {
                 <span aria-hidden>{COUNTRY_FLAGS[asset.country]}</span>
                 <Badge tone="outline" className="px-1 py-0 text-[8.5px]">{asset.type}</Badge>
                 {mounted && <MarketStatusBadge exchange={asset.exchange} />}
+                <DataSourceBadge symbol={asset.symbol} />
               </span>
             </span>
           </span>
@@ -255,7 +257,7 @@ function AssetDetail({ symbol }: { symbol: string }) {
         <Panel flush>
           <div className="grid gap-px bg-[var(--border-subtle)] sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">
             <KeyStat label="Market Cap" value={quote.marketCap > 0 ? formatCompact(quote.marketCap, asset.currency) : '—'} />
-            <KeyStat label="P/E Ratio" value={asset.peRatio ? formatMultiple(asset.peRatio, 1) : 'n/m'} />
+            <KeyStat label="P/E Ratio" value={quote.peRatio ? formatMultiple(quote.peRatio, 1) : 'n/m'} />
             <KeyStat label="EPS" value={asset.eps != null ? formatNumber(asset.eps, 2) : '—'} />
             <KeyStat label="Dividend Yield" value={asset.dividendYield > 0 ? `${asset.dividendYield.toFixed(2)}%` : '—'} />
             <KeyStat label="Beta" value={formatNumber(asset.beta, 2)} />

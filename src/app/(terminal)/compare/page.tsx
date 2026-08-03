@@ -121,7 +121,7 @@ function CompareContent() {
           scale(k.revenueGrowth, -10, 40),
           scale(k.profitMargin, 0, 40),
           // Lower multiple scores higher.
-          r.asset.peRatio ? 100 - scale(r.asset.peRatio, 5, 70) : 50,
+          k.trailingPE ? 100 - scale(k.trailingPE, 5, 70) : 50,
           scale(perf, -30, 60),
           100 - scale(r.fundamentals.risk.volatilityRisk, 0, 100),
           scale(k.returnOnEquity, 0, 45),
@@ -141,7 +141,7 @@ function CompareContent() {
       { key: 'marketCap', label: 'Market Cap', value: (r) => r.fundamentals.keyStats.marketCap },
       { key: 'revenue', label: 'Revenue (latest FY)', value: (r) => r.fundamentals.income[r.fundamentals.income.length - 1]?.revenue ?? '' },
       { key: 'netIncome', label: 'Net Income (latest FY)', value: (r) => r.fundamentals.income[r.fundamentals.income.length - 1]?.netIncome ?? '' },
-      { key: 'pe', label: 'P/E', value: (r) => r.asset.peRatio ?? '' },
+      { key: 'pe', label: 'P/E', value: (r) => r.fundamentals.keyStats.trailingPE ?? '' },
       { key: 'dividendYield', label: 'Dividend Yield %', value: (r) => r.asset.dividendYield },
       { key: 'debtToEquity', label: 'Debt/Equity', value: (r) => r.fundamentals.keyStats.debtToEquity },
       { key: 'roe', label: 'ROE %', value: (r) => r.fundamentals.keyStats.returnOnEquity },
@@ -248,7 +248,7 @@ function CompareContent() {
                 </div>
                 <dl className="mt-2 space-y-0.5 text-[10.5px]">
                   <Row label="Market cap" value={formatCompact(q.marketCap, r.asset.currency)} />
-                  <Row label="P/E" value={r.asset.peRatio ? formatMultiple(r.asset.peRatio, 1) : 'n/m'} />
+                  <Row label="P/E" value={r.fundamentals.keyStats.trailingPE ? formatMultiple(r.fundamentals.keyStats.trailingPE, 1) : 'n/m'} />
                   <Row label="1Y return" value={formatPercent(performanceOver(r.symbol, '1Y'))} tone={performanceOver(r.symbol, '1Y') >= 0 ? 'up' : 'down'} />
                   <Row label="Consensus" value={r.fundamentals.analystRating.consensus} />
                   <Row label="Risk score" value={`${r.fundamentals.risk.overall}/100`} tone={r.fundamentals.risk.overall > 60 ? 'down' : 'up'} />
@@ -374,7 +374,7 @@ function CompareContent() {
                 <MetricRow label="Revenue (latest FY)" rows={rows} value={(r) => formatCompact(r.fundamentals.income[r.fundamentals.income.length - 1]?.revenue ?? 0, r.asset.currency)} />
                 <MetricRow label="Net profit (latest FY)" rows={rows} value={(r) => formatCompact(r.fundamentals.income[r.fundamentals.income.length - 1]?.netIncome ?? 0, r.asset.currency)} />
                 <MetricRow label="Profit margin" rows={rows} value={(r) => `${r.fundamentals.keyStats.profitMargin.toFixed(2)}%`} />
-                <MetricRow label="P/E ratio" rows={rows} value={(r) => (r.asset.peRatio ? formatMultiple(r.asset.peRatio, 1) : 'n/m')} />
+                <MetricRow label="P/E ratio" rows={rows} value={(r) => (r.fundamentals.keyStats.trailingPE ? formatMultiple(r.fundamentals.keyStats.trailingPE, 1) : 'n/m')} />
                 <MetricRow label="Forward P/E" rows={rows} value={(r) => (r.fundamentals.keyStats.forwardPE ? formatMultiple(r.fundamentals.keyStats.forwardPE, 1) : 'n/m')} />
                 <MetricRow label="Price / sales" rows={rows} value={(r) => (r.fundamentals.keyStats.priceToSales ? formatMultiple(r.fundamentals.keyStats.priceToSales, 2) : 'n/m')} />
                 <MetricRow label="EV / EBITDA" rows={rows} value={(r) => (r.fundamentals.keyStats.evToEbitda ? formatMultiple(r.fundamentals.keyStats.evToEbitda, 2) : 'n/m')} />

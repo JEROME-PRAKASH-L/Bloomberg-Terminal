@@ -597,7 +597,7 @@ function sectionAssetAnalysis(ctx: Ctx, symbol: string, config: ReportConfig): v
     { label: '52W High', value: formatPrice(q.weekHigh52, asset.currency) },
     { label: '52W Low', value: formatPrice(q.weekLow52, asset.currency) },
     { label: 'Volume', value: formatCompact(q.volume) },
-    { label: 'P/E Ratio', value: asset.peRatio ? `${asset.peRatio.toFixed(1)}x` : 'n/m' },
+    { label: 'P/E Ratio', value: q.peRatio ? `${q.peRatio.toFixed(1)}x` : 'n/m' },
     { label: 'Dividend Yield', value: `${asset.dividendYield.toFixed(2)}%` },
   ]);
 
