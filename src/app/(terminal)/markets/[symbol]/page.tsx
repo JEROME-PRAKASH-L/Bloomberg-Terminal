@@ -52,6 +52,7 @@ import { PriceChart, type IndicatorConfig } from '@/components/charts/PriceChart
 import { AnimatedPrice } from '@/components/market/AnimatedNumber';
 import { PriceChange, ChangePill } from '@/components/market/PriceChange';
 import { MarketStatusBadge } from '@/components/layout/MarketClocks';
+import { DataSourceBadge } from '@/components/market/DataSourceBadge';
 import { QuoteTable } from '@/components/market/QuoteTable';
 import { RatioBar } from '@/components/charts/Sparkline';
 import { NewsRow } from '@/components/layout/NewsPanel';
@@ -194,6 +195,7 @@ function AssetDetail({ symbol }: { symbol: string }) {
                 <span aria-hidden>{COUNTRY_FLAGS[asset.country]}</span>
                 <Badge tone="outline" className="px-1 py-0 text-[8.5px]">{asset.type}</Badge>
                 {mounted && <MarketStatusBadge exchange={asset.exchange} />}
+                <DataSourceBadge symbol={asset.symbol} />
               </span>
             </span>
           </span>

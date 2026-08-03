@@ -5,27 +5,37 @@
 
 import { NextResponse } from 'next/server';
 
+export type EnvelopeSource = 'simulated' | 'live' | 'mixed';
+
 export interface ApiEnvelope<T> {
   data: T;
   meta: {
     generatedAt: string;
-    source: 'simulated';
+    source: EnvelopeSource;
     disclaimer: string;
     count?: number;
+    /** How many rows carry provider data, when the response is mixed. */
+    liveCount?: number;
   };
 }
 
-const DISCLAIMER =
-  'Simulated demo market data. Not for real trading, valuation or regulatory purposes.';
+const DISCLAIMERS: Record<EnvelopeSource, string> = {
+  simulated:
+    'Simulated demo market data. Not for real trading, valuation or regulatory purposes.',
+  live: 'Live data from third-party providers, delayed and provided without warranty. Not for real trading, valuation or regulatory purposes.',
+  mixed:
+    'Mixed live and simulated data — see each row’s source. Not for real trading, valuation or regulatory purposes.',
+};
 
 export function ok<T>(data: T, extra: Partial<ApiEnvelope<T>['meta']> = {}, maxAge = 15) {
+  const source = extra.source ?? 'simulated';
   const body: ApiEnvelope<T> = {
     data,
     meta: {
       generatedAt: new Date().toISOString(),
-      source: 'simulated',
-      disclaimer: DISCLAIMER,
+      disclaimer: DISCLAIMERS[source],
       ...extra,
+      source,
     },
   };
   return NextResponse.json(body, {

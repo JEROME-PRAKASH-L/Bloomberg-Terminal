@@ -178,6 +178,8 @@ export function getQuote(symbol: string): Quote {
     beta: asset.beta,
     status: 'closed',
     updatedAt: day * MS_DAY,
+    source: 'simulated',
+    provider: null,
   };
 
   quoteCache.set(key, quote);
