@@ -1,0 +1,421 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   FinSphere Pro — Terminal Design System
+   Dark-first, information-dense, amber-accented. Every colour is a token so
+   the light theme is a variable swap rather than a component rewrite.
+   ========================================================================== */
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Brand */
+  --color-brand-50: #fefaf0;
+  --color-brand-100: #fdf2d8;
+  --color-brand-200: #fae3aa;
+  --color-brand-300: #f7cf72;
+  --color-brand-400: #f5b93c;
+  --color-brand-500: #f5a623;
+  --color-brand-600: #d98614;
+  --color-brand-700: #b06712;
+  --color-brand-800: #8c5116;
+  --color-brand-900: #734317;
+
+  /* Market semantics */
+  --color-up-500: #16c784;
+  --color-up-600: #0fa76c;
+  --color-up-400: #3fdb9f;
+  --color-down-500: #ea3943;
+  --color-down-600: #cf2731;
+  --color-down-400: #f4676f;
+  --color-flat-500: #8b91a1;
+
+  --radius-panel: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- tokens -- */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-root: #060709;
+  --bg-base: #0b0d11;
+  --bg-panel: #111319;
+  --bg-panel-2: #161922;
+  --bg-elevated: #1c202b;
+  --bg-hover: #1e2230;
+  --bg-active: #262b3a;
+  --bg-input: #0e1015;
+  --bg-overlay: rgba(4, 5, 8, 0.78);
+
+  --border-subtle: #1e222c;
+  --border-default: #262b38;
+  --border-strong: #343a4a;
+  --border-accent: rgba(245, 166, 35, 0.42);
+
+  --text-primary: #eef1f6;
+  --text-secondary: #a7aebd;
+  --text-tertiary: #757c8c;
+  --text-inverse: #0b0d11;
+
+  --accent: #f5a623;
+  --accent-soft: rgba(245, 166, 35, 0.13);
+  --accent-border: rgba(245, 166, 35, 0.32);
+
+  --up: #16c784;
+  --up-soft: rgba(22, 199, 132, 0.13);
+  --down: #ea3943;
+  --down-soft: rgba(234, 57, 67, 0.13);
+  --flat: #8b91a1;
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-float: 0 12px 32px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --grid-line: rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme='light'],
+:root.light {
+  color-scheme: light;
+
+  --bg-root: #eef0f4;
+  --bg-base: #f6f7f9;
+  --bg-panel: #ffffff;
+  --bg-panel-2: #fafbfc;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f1f3f7;
+  --bg-active: #e6e9f0;
+  --bg-input: #ffffff;
+  --bg-overlay: rgba(20, 24, 32, 0.35);
+
+  --border-subtle: #e6e8ee;
+  --border-default: #d9dce4;
+  --border-strong: #c3c8d4;
+  --border-accent: rgba(176, 103, 18, 0.4);
+
+  --text-primary: #11141a;
+  --text-secondary: #4d5462;
+  --text-tertiary: #7b8292;
+  --text-inverse: #ffffff;
+
+  --accent: #b06712;
+  --accent-soft: rgba(176, 103, 18, 0.09);
+  --accent-border: rgba(176, 103, 18, 0.28);
+
+  --up: #0f9d63;
+  --up-soft: rgba(15, 157, 99, 0.11);
+  --down: #cf2731;
+  --down-soft: rgba(207, 39, 49, 0.1);
+  --flat: #7b8292;
+
+  --shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.06), 0 0 0 1px rgba(16, 24, 40, 0.04);
+  --shadow-float: 0 12px 28px -8px rgba(16, 24, 40, 0.16), 0 0 0 1px rgba(16, 24, 40, 0.06);
+  --shadow-modal: 0 24px 56px -12px rgba(16, 24, 40, 0.24), 0 0 0 1px rgba(16, 24, 40, 0.08);
+
+  --grid-line: rgba(16, 24, 40, 0.05);
+}
+
+/* ----------------------------------------------------------------- base -- */
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html {
+  background: var(--bg-root);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Scrollbars — thin and unobtrusive, as on a real terminal. */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------- utility layer -- */
+
+@layer utilities {
+  .text-up {
+    color: var(--up);
+  }
+  .text-down {
+    color: var(--down);
+  }
+  .text-flat {
+    color: var(--flat);
+  }
+  .bg-up-soft {
+    background-color: var(--up-soft);
+  }
+  .bg-down-soft {
+    background-color: var(--down-soft);
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .panel-2 {
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+  }
+
+  .surface-hover {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .surface-hover:hover {
+    background: var(--bg-hover);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+    letter-spacing: -0.01em;
+  }
+
+  .label-xs {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-tertiary);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass {
+    background: color-mix(in srgb, var(--bg-panel) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #f7cf72 0%, #f5a623 45%, #d98614 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ------------------------------------------------------------ animations -- */
+
+@keyframes flash-up {
+  0% {
+    background-color: var(--up-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  0% {
+    background-color: var(--down-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.flash-up {
+  animation: flash-up 620ms ease-out;
+}
+.flash-down {
+  animation: flash-down 620ms ease-out;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 68s linear infinite;
+  will-change: transform;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-panel-2) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-panel-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 3px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.9s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret::after {
+  content: '▍';
+  margin-left: 1px;
+  animation: caret-blink 1s step-end infinite;
+  color: var(--accent);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------- print -- */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* ------------------------------------------------------------- recharts -- */
+
+.recharts-cartesian-axis-tick text {
+  fill: var(--text-tertiary);
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--border-subtle);
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+.recharts-surface {
+  overflow: visible;
+}
+.recharts-legend-item-text {
+  color: var(--text-secondary) !important;
+  font-size: 11px;
+}
