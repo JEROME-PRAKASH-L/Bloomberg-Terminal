@@ -222,7 +222,7 @@ function handleStockAnalysis(query: string, ctx: AiContext): AiResponse {
       `(${tech.signal.replace('-', ' ')}). Nearest support sits at ${tech.support.length ? formatPrice(tech.support[0], asset.currency) : 'no clearly-defined level'} ` +
       `and resistance at ${tech.resistance.length ? formatPrice(tech.resistance[0], asset.currency) : 'no clearly-defined level'}.\n\n` +
       `**Fundamentals.** Market capitalisation is ${formatCompact(q.marketCap, asset.currency)}. ` +
-      `Trailing P/E is ${asset.peRatio ? `${asset.peRatio.toFixed(1)}×` : 'not meaningful'}, ` +
+      `Trailing P/E is ${q.peRatio ? `${q.peRatio.toFixed(1)}×` : 'not meaningful'}, ` +
       `net margin ${f.keyStats.profitMargin.toFixed(1)}%, return on equity ${f.keyStats.returnOnEquity.toFixed(1)}% and ` +
       `debt-to-equity ${f.keyStats.debtToEquity.toFixed(2)}. Revenue grew ${formatPercent(f.keyStats.revenueGrowth)} in the latest fiscal year ` +
       `and earnings ${formatPercent(f.keyStats.earningsGrowth)}.\n\n` +
@@ -240,7 +240,7 @@ function handleStockAnalysis(query: string, ctx: AiContext): AiResponse {
           { label: 'Day Change', value: formatPercent(q.changePercent), tone: q.changePercent >= 0 ? 'up' : 'down' },
           { label: '1Y Return', value: formatPercent(perf1y), tone: perf1y >= 0 ? 'up' : 'down' },
           { label: 'Market Cap', value: formatCompact(q.marketCap, asset.currency) },
-          { label: 'P/E', value: asset.peRatio ? `${asset.peRatio.toFixed(1)}×` : '—' },
+          { label: 'P/E', value: q.peRatio ? `${q.peRatio.toFixed(1)}×` : '—' },
           { label: 'RSI (14)', value: tech.rsi14.toFixed(1), tone: tech.rsi14 > 70 ? 'down' : tech.rsi14 < 30 ? 'up' : 'neutral' },
           { label: 'Technical Signal', value: tech.signal.replace('-', ' '), tone: tech.signalScore >= 18 ? 'up' : tech.signalScore <= -18 ? 'down' : 'neutral' },
           { label: 'Risk Score', value: `${f.risk.overall}/100`, tone: f.risk.overall > 60 ? 'down' : 'up' },
@@ -272,8 +272,8 @@ function handleCompare(query: string): AiResponse {
 
   const winnerPerf = [...rows].sort((a, b) => b.perf1y - a.perf1y)[0];
   const cheapest = [...rows]
-    .filter((r) => r.asset.peRatio != null)
-    .sort((a, b) => (a.asset.peRatio ?? 0) - (b.asset.peRatio ?? 0))[0];
+    .filter((r) => r.q.peRatio != null)
+    .sort((a, b) => (a.q.peRatio ?? 0) - (b.q.peRatio ?? 0))[0];
   const strongest = [...rows].sort((a, b) => b.f.keyStats.returnOnEquity - a.f.keyStats.returnOnEquity)[0];
 
   const body = rows
@@ -282,7 +282,7 @@ function handleCompare(query: string): AiResponse {
         `**${r.asset.symbol} — ${r.asset.name}**\n` +
         `· Price ${formatPrice(r.q.price, r.asset.currency)} (${formatPercent(r.q.changePercent)})\n` +
         `· Market cap ${formatCompact(r.q.marketCap, r.asset.currency)}\n` +
-        `· P/E ${r.asset.peRatio ? `${r.asset.peRatio.toFixed(1)}×` : 'n/m'} · ROE ${r.f.keyStats.returnOnEquity.toFixed(1)}% · D/E ${r.f.keyStats.debtToEquity.toFixed(2)}\n` +
+        `· P/E ${r.q.peRatio ? `${r.q.peRatio.toFixed(1)}×` : 'n/m'} · ROE ${r.f.keyStats.returnOnEquity.toFixed(1)}% · D/E ${r.f.keyStats.debtToEquity.toFixed(2)}\n` +
         `· 1-year return ${formatPercent(r.perf1y)} · Technical ${r.tech.signal.replace('-', ' ')}\n` +
         `· Consensus ${r.f.analystRating.consensus} (${r.f.analystRating.analystCount} analysts)`,
     )
@@ -293,7 +293,7 @@ function handleCompare(query: string): AiResponse {
     content:
       `**Comparison — ${symbols.join(' vs ')}**\n\n${body}\n\n` +
       `**Read-through.** ${winnerPerf.asset.symbol} has delivered the strongest twelve-month return at ${formatPercent(winnerPerf.perf1y)}. ` +
-      `${cheapest ? `${cheapest.asset.symbol} carries the lowest trailing multiple at ${cheapest.asset.peRatio?.toFixed(1)}×.` : 'None of the selected names has a meaningful earnings multiple.'} ` +
+      `${cheapest ? `${cheapest.asset.symbol} carries the lowest trailing multiple at ${cheapest.q.peRatio?.toFixed(1)}×.` : 'None of the selected names has a meaningful earnings multiple.'} ` +
       `${strongest.asset.symbol} generates the highest return on equity at ${strongest.f.keyStats.returnOnEquity.toFixed(1)}%. ` +
       `A lower multiple is not automatically better — it usually reflects a difference in growth, capital intensity or cyclicality between the businesses.` +
       DISCLAIMER,

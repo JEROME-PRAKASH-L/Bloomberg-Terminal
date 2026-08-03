@@ -45,7 +45,7 @@ function buildRows(): ScreenerRow[] {
       changePercent: q.changePercent,
       volume: q.volume,
       marketCap: q.marketCap,
-      peRatio: asset.peRatio,
+      peRatio: q.peRatio,
       dividendYield: asset.dividendYield,
       revenueGrowth: m.revenueGrowth,
       profitGrowth: m.profitGrowth,
